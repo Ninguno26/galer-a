@@ -3,11 +3,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Galería de arte</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
@@ -16,14 +19,18 @@ body{
   background:#e8e5dc;
 }
 
-[hidden]{display:none!important}
+[hidden]{
+  display:none!important;
+}
 
 #access{
   position:fixed;
   inset:0;
   display:grid;
   place-items:center;
-  padding:24px;
+  align-content:center;
+  overflow:auto;
+  padding:64px 16px 16px;
   background:radial-gradient(
     ellipse at 70% 22%,#fdfbf4,#d1cfc3
   );
@@ -31,8 +38,8 @@ body{
 
 #languages{
   position:absolute;
-  top:18px;
-  right:18px;
+  top:max(12px,env(safe-area-inset-top));
+  right:max(12px,env(safe-area-inset-right));
   display:flex;
   gap:4px;
   background:#fbfaf4;
@@ -41,8 +48,13 @@ body{
   border-radius:6px;
 }
 
-button,input{font:inherit}
-button{cursor:pointer}
+button,input{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
 
 #languages button{
   padding:8px;
@@ -58,6 +70,7 @@ button{cursor:pointer}
 
 form{
   width:min(440px,100%);
+  max-width:100%;
   background:#faf9f4;
   padding:38px;
   box-shadow:0 28px 90px #292a2325;
@@ -123,6 +136,39 @@ iframe{
   width:100%;
   height:100%;
 }
+
+@media(max-width:480px){
+
+  form{
+    padding:25px;
+  }
+
+  h1{
+    font-size:32px;
+  }
+
+}
+
+@media(max-height:500px){
+
+  #access{
+    align-content:start;
+  }
+
+  form{
+    padding:18px;
+  }
+
+  h1{
+    font-size:28px;
+  }
+
+  label{
+    margin-top:12px;
+  }
+
+}
+
 </style>
 </head>
 
@@ -166,6 +212,7 @@ iframe{
     <p id="error" role="alert"></p>
 
   </form>
+
 </section>
 
 <script>
@@ -387,6 +434,7 @@ $("login").onsubmit = async e => {
     }catch{
 
       error = 7;
+
       return;
 
     }
